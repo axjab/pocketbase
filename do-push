@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+IMAGE="ghcr.io/axjab/pocketbase"
+
+if [[ -z "${PB_VERSION:-}" ]]; then
+    echo "ERROR: PB_VERSION is not set"
+    echo "Usage: PB_VERSION=0.39.7 ./push.sh"
+    exit 1
+fi
+
+echo -e "\033[1;34mPushing ${IMAGE}:${PB_VERSION}\033[0m"
+
+sudo docker push "${IMAGE}:${PB_VERSION}"
+
+echo -e "\033[1;34mPushing ${IMAGE}:latest\033[0m"
+
+sudo docker push "${IMAGE}:latest"
+
+echo
+echo -e "\033[1;32m==================================================\033[0m"
+echo -e "\033[1;32m PUSH COMPLETE - GHCR UPDATED\033[0m"
+echo -e "\033[1;32m==================================================\033[0m"
